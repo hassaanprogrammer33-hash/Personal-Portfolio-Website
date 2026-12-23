@@ -1,11 +1,52 @@
+import { useState } from "react";
 import { FiBookOpen } from "react-icons/fi";
 import { GoArrowUpRight } from "react-icons/go";
 import { AiFillGithub } from "react-icons/ai";
 import { LuGithub } from "react-icons/lu";
 import { UseGlobal } from "./AppProvider";
 import WorkModel from "./WorkModel";
+
+
+const lmsCaseStudy = {
+  title: "School Management System (LMS)",
+  overview: (
+    <>
+      <span>
+        I built this PHP and MySQL application to bring day-to-day school
+        learning activities into one organized platform.
+      </span>
+      <br />
+      <br />
+      <span>
+        The problem was that class information, assignments, and student
+        submissions can be difficult to coordinate across disconnected tools. I
+        addressed this by creating separate teacher and student panels: teachers
+        can manage classes, send assignments, and review submissions, while
+        students can access activities and submit their work.
+      </span>
+      <br />
+      <br />
+      <span>
+        I implemented the application workflows in PHP and used MySQL to
+        organize school and assignment data. Session-based access and
+        role-specific dashboards keep each workflow clear, with HTML, CSS,
+        JavaScript, and Bootstrap supporting the interface.
+      </span>
+    </>
+  ),
+  highlights: [
+    "Separate teacher and student experiences for their respective tasks.",
+    "Class, subject, and teacher assignment management.",
+    "An assignment workflow connecting teacher tasks with student submissions.",
+  ],
+  technologies: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
+};
+
+// const githubClasses = toggle ? "text-gray-600" : "text-white";
+
 const Work = () => {
   const { toggle } = UseGlobal();
+  const [isLmsCaseStudyOpen, setIsLmsCaseStudyOpen] = useState(false);
 
   // toggle === true  -> Light Mode (default classes written directly in JSX)
   // toggle === false -> Dark Mode (added with !toggle; "!" makes the dark
@@ -41,7 +82,7 @@ const Work = () => {
             </h2>
 
             <p
-              className={`mt-3 rounded-lg border px-4 py-3 text-base text-gray-600 sm:text-lg ${
+              className={`mt-3  px-4 py-3 text-base text-gray-600 sm:text-lg ${
                 !toggle
                   ? "!rounded-none !border-0 !bg-transparent !p-0 !text-gray-400"
                   : ""
@@ -112,7 +153,7 @@ const Work = () => {
         </div>
 
         {/* Teacher & Student Panels */}
-        <div className="grid grid-cols-2 gap-3 px-3 sm:gap-5 sm:px-6">
+        <div className="grid grid-cols-1 gap-3 px-3 min-[480px]:grid-cols-2 sm:gap-5 sm:px-6">
           {/* Teacher Panel */}
           <div
             className={`min-w-0 overflow-hidden rounded-xl border border-gray-300 bg-gray-50 ${
@@ -432,32 +473,60 @@ const Work = () => {
 
           {/* Project Actions */}
           <div
-            className={`mt-6 flex flex-wrap items-center gap-3 border-t border-gray-300 pt-5 ${
+            className={`mt-6 flex justify-between flex-wrap items-center gap-3 border-t border-gray-300 pt-5 ${
               !toggle ? "!border-white/10" : ""
             }`}
           >
-             <WorkModel/>
-
-            <a
-              href="https://lmssano.free.nf/"
-              target="_blank"
-              rel="noreferrer"
-              className={`inline-flex items-center gap-2 rounded-lg border border-gray-400 bg-gray-100 px-4 py-2.5 text-xs font-semibold text-black transition-all duration-300 hover:bg-gray-200 sm:text-sm ${
-                !toggle
-                  ? "!border-white/20 !bg-[#17181D] !text-white hover:!bg-[#25262C]"
-                  : ""
+            <button
+              type="button"
+              onClick={() => setIsLmsCaseStudyOpen(true)}
+              className={`inline-flex items-center gap-2 rounded-lg bg-black px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-gray-800 sm:text-sm ${
+                !toggle ? "!bg-white !text-black hover:!bg-gray-200" : ""
               }`}
             >
-              Live Demo{" "}
-              <GoArrowUpRight
-                size={16}
-                className={`rounded-md bg-gray-200 p-0.5 text-gray-600 ${
+              <FiBookOpen size={16} aria-hidden="true" />
+              Case Study
+            </button>
+
+            <WorkModel
+              project={isLmsCaseStudyOpen ? lmsCaseStudy : null}
+              onClose={() => setIsLmsCaseStudyOpen(false)}
+            />
+            <div className="flex items-center gap-3">
+              <a
+                href="https://lmssano.free.nf/"
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-2 rounded-lg border border-gray-400 bg-gray-100 px-4 py-2.5 text-xs font-semibold text-black transition-all duration-300 hover:bg-gray-200 sm:text-sm ${
                   !toggle
-                    ? "!rounded-none !bg-transparent !p-0 !text-inherit"
+                    ? "!border-white/20 !bg-[#17181D] !text-white hover:!bg-[#25262C]"
                     : ""
                 }`}
-              />
-            </a>
+              >
+                Live Demo{" "}
+                <GoArrowUpRight
+                  size={16}
+                  className={`rounded-md bg-gray-200 p-0.5 text-gray-600 ${
+                    !toggle
+                      ? "!rounded-none !bg-transparent !p-0 !text-inherit"
+                      : ""
+                  }`}
+                />
+              </a>
+            <div className="flex items-center gap-3">
+                <a href="https://github.com/hassaanprogrammer33-hash/Personal-Portfolio-Website">
+                  <div
+                    className={`h-10 w-10 flex items-center text-xl text-center rounded-md text-gray-600 bg-gray-100 border hover:scale-95 border-gray-400 ${
+                      !toggle
+                        ? "!text-white !bg-[#252525] !border-white/10"
+                        : ""
+                    }`}
+                  >
+                    <LuGithub className="text-center mx-auto" />
+                  </div>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1039,8 +1108,8 @@ const Work = () => {
                     >
                       Explored
                     </strong>{" "}
-                    multiple shades and variations of selected colors,
-                    providing more flexibility when choosing color combinations.
+                    multiple shades and variations of selected colors, providing
+                    more flexibility when choosing color combinations.
                   </span>
                 </li>
 

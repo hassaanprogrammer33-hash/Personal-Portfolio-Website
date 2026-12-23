@@ -289,7 +289,7 @@ export const GithubSection = () => {
             href="https://github.com/hassaanprogrammer33-hash"
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono font-medium transition-colors ${
+            className={`inline-flex max-w-full flex-wrap items-center justify-center gap-2 break-all px-3 py-2.5 text-center text-xs font-mono font-medium transition-colors sm:px-5 ${
               toggle
                 ? "text-gray-500 bg-[#F7F7F5] hover:bg-[#EAEAEA] border border-transparent rounded-md"
                 : "text-[#EDEDED] bg-[#111216] hover:bg-[#181920] border border-[#222429] rounded-lg"

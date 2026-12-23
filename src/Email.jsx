@@ -61,7 +61,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className={`px-6 py-24 ${
+      className={`px-4 py-20 sm:px-6 sm:py-24 ${
         toggle
           ? "bg-[#F7F7F5] text-black"
           : "bg-[#0E0F13] text-white"
@@ -85,7 +85,7 @@ const Contact = () => {
             </p>
 
             <h2
-              className={`text-4xl font-bold ${
+              className={`text-3xl font-bold sm:text-4xl ${
                 toggle ? "text-black" : "text-white"
               }`}
             >
@@ -117,7 +117,7 @@ const Contact = () => {
 
           {/* Contact Information */}
           <div
-            className={`rounded-2xl p-8 ${
+            className={`rounded-2xl p-5 sm:p-8 ${
               toggle
                 ? "bg-white border border-transparent"
                 : "border border-white/10 bg-[#17181D]"
@@ -266,7 +266,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div
-            className={`rounded-2xl p-8 ${
+            className={`rounded-2xl p-5 sm:p-8 ${
               toggle
                 ? "bg-white border border-transparent"
                 : "border border-white/10 bg-[#17181D]"

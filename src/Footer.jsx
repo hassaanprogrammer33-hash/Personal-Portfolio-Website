@@ -131,14 +131,14 @@ const Footer = () => {
         </button>
 
         {/* WhatsApp Floating Button */}
-        <div className="fixed bottom-6 right-[25px] z-50 flex items-center gap-3">
+        <div className="fixed bottom-3 right-3 z-50 flex items-center gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
 
           {/* Project Let's Talk */}
           <a
             href="https://wa.me/923488509977?text=Hi%2C%20I%20am%20interested%20in%20discussing%20a%20project."
             target="_blank"
             rel="noreferrer"
-            className={`border text-sm font-semibold px-4 py-3 rounded-full shadow-lg transition-all duration-300 ${
+            className={`border px-3 py-2 text-xs font-semibold rounded-full shadow-lg transition-all duration-300 sm:px-4 sm:py-3 sm:text-sm ${
               toggle
                 ? "border-gray-300 text-gray-800 bg-white/90 hover:border-green-500 hover:text-green-600"
                 : "border-white/20 text-white bg-[#303238]/80 hover:border-emerald-400 hover:text-emerald-400"
@@ -157,7 +157,7 @@ const Footer = () => {
             rel="noreferrer"
             aria-label="Chat on WhatsApp"
             className="
-              w-14 h-14
+              h-12 w-12 sm:h-14 sm:w-14
               rounded-full
               bg-[#25D366]
               text-white
@@ -170,7 +170,7 @@ const Footer = () => {
               transition-all duration-300
             "
           >
-            <FaWhatsapp size={32} />
+            <FaWhatsapp size={26} className="sm:h-8 sm:w-8" />
           </a>
         </div>
 

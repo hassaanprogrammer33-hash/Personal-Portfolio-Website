@@ -114,8 +114,8 @@ function Navbar() {
       className={`${headerClasses} px-4 sm:px-6 lg:px-8 sticky top-0 z-50`}
     >
       <div className="mx-auto max-w-7xl">
-        <nav className="flex items-center justify-between gap-3 rounded-t-xl px-4 py-4">
-          <a href="/" className="flex items-center gap-3">
+        <nav className="flex items-center justify-between gap-2 rounded-t-xl px-1 py-4 sm:gap-3 sm:px-4">
+          <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div
               className={`flex h-10 w-10 items-center justify-center rounded-lg ${logoBoxClasses}`}
             >
@@ -124,7 +124,7 @@ function Navbar() {
 
             <div className="flex flex-col justify-center">
               <span
-                className={`text-xs sm:text-base font-semibold ${nameClasses}`}
+                className={`text-[11px] sm:text-base font-semibold ${nameClasses}`}
               >
                 Muhammad Hassaan
               </span>
@@ -168,7 +168,9 @@ function Navbar() {
               )}
             </button>
 
-            <ResumeViewer/>
+            <div className="hidden sm:block">
+              <ResumeViewer />
+            </div>
 
             {/* Get in Touch */}
             <a

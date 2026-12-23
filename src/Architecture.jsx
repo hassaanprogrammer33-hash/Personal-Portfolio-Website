@@ -31,7 +31,7 @@ const Architecture = ({ tierCount = 4 }) => {
         !toggle ? "!bg-[#0E0F13]" : ""
       }`}
     >
-      <div className="mx-auto w-[60%]  max-w-[1520px] sm:w-[85%] lg:w-[80%]">
+      <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         {/* Architecture Header */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           {/* Left Content */}
@@ -94,9 +94,9 @@ const Architecture = ({ tierCount = 4 }) => {
           }`}
         ></div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 pt-15 pb-6">
+        <div className="grid grid-cols-1 gap-5 pt-15 pb-6 min-[480px]:grid-cols-2 xl:grid-cols-4">
           {/* Single Architecture Card */}
-          {architectureData.map((item, index) => {
+          {architectureData.map((item) => {
             return (
               <div
                 key={item.id}
@@ -163,7 +163,7 @@ const Architecture = ({ tierCount = 4 }) => {
           })}
         </div>
 
-        <div className="mx-auto w-[full]">
+        <div className="mx-auto w-full">
           <div
             className={`grid grid-cols-1 gap-8 rounded-md border border-transparent bg-white shadow-sm p-5 sm:p-7 lg:grid-cols-2 lg:gap-10 lg:p-10 ${
               !toggle
@@ -218,9 +218,10 @@ const Architecture = ({ tierCount = 4 }) => {
                 }`}
               >
                 Architectural Principles
-                {activeData.principles.map((item, index) => {
+                {activeData.principles.map((item) => {
                   return (
                     <li
+                      key={item}
                       className={`flex items-start text-gray-600 gap-3 ${
                         !toggle ? "!text-gray-400" : ""
                       }`}
@@ -247,30 +248,38 @@ const Architecture = ({ tierCount = 4 }) => {
                   <span className="h-3.5 w-3.5 rounded-full bg-[#28C840]"></span>
                 </div>
 
-                <div className="rounded-md border border-white/10 bg-[#0D0E12] px-3 py-1.5">
+                <div className="min-w-0 max-w-[55vw] rounded-md border border-white/10 bg-[#0D0E12] px-3 py-1.5 sm:max-w-none">
                   <span className="font-mono flex items-center text-xs text-gray-400">
                     <span className="mr-2 text-[#818CF8]">●</span>
-                    <span>{activeData.fileName}</span>
+                    <span className="truncate" title={activeData.fileName}>
+                      {activeData.fileName}
+                    </span>
                   </span>
                 </div>
 
-                <span className="font-mono text-[10px] text-gray-400 sm:text-xs">{activeData.language}</span>
+                <span className="font-mono text-[10px] text-gray-400 sm:text-xs">
+                  {activeData.language}
+                </span>
               </div>
 
               {/* Code Content */}
-              <div className="overflow-x-auto px-4 py-6 sm:px-6 sm:py-7">
-                <pre className="min-w-[390px] text-white font-mono text-[12px] leading-[2.1] sm:text-sm ">
+              <div
+                className="overflow-x-auto px-3 py-5 sm:px-6 sm:py-7"
+                tabIndex={0}
+                aria-label={`Scrollable code sample for ${activeData.fileName}`}
+              >
+                <pre className="w-max min-w-full text-white font-mono text-[11px] leading-[2.1] sm:text-sm">
                   <code className="language-javascript">{activeData.code}</code>
                 </pre>
               </div>
 
               {/* Editor Footer */}
               <div className="flex items-center justify-between border-t border-white/10 bg-[#0A0B0E] px-4 py-3 sm:px-5">
-                <span className="font-mono text-xs text-gray-400">
+                <span className="font-mono text-[10px] text-gray-400 sm:text-xs">
                   Spaces: 2
                 </span>
 
-                <span className="font-mono text-xs text-gray-400">
+                <span className="font-mono text-[10px] text-gray-400 sm:text-xs">
                   MERN Architecture Tier
                 </span>
               </div>

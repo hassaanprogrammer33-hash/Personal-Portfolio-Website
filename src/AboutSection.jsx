@@ -148,7 +148,7 @@ export const AboutSection = () => {
 
               <div className="space-y-3.5 font-mono text-xs">
                 <div
-                  className={`flex items-center justify-between pb-3 border-b ${
+                  className={`flex flex-col gap-1 pb-3 border-b sm:flex-row sm:items-center sm:justify-between ${
                     toggle ? "border-[#E5E7EB]" : "border-[#222429]"
                   }`}
                 >
@@ -168,7 +168,7 @@ export const AboutSection = () => {
                 </div>
 
                 <div
-                  className={`flex items-center justify-between pb-3 border-b ${
+                  className={`flex flex-col gap-1 pb-3 border-b sm:flex-row sm:items-center sm:justify-between ${
                     toggle ? "border-[#E5E7EB]" : "border-[#222429]"
                   }`}
                 >
@@ -188,7 +188,7 @@ export const AboutSection = () => {
                 </div>
 
                 <div
-                  className={`flex items-center justify-between pb-3 border-b ${
+                  className={`flex flex-col gap-1 pb-3 border-b sm:flex-row sm:items-center sm:justify-between ${
                     toggle ? "border-[#E5E7EB]" : "border-[#222429]"
                   }`}
                 >
@@ -208,7 +208,7 @@ export const AboutSection = () => {
                 </div>
 
                 <div
-                  className={`flex items-center justify-between pb-3 border-b ${
+                  className={`flex flex-col gap-1 pb-3 border-b sm:flex-row sm:items-center sm:justify-between ${
                     toggle ? "border-[#E5E7EB]" : "border-[#222429]"
                   }`}
                 >
@@ -227,7 +227,7 @@ export const AboutSection = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                   <span
                     className={toggle ? "text-gray-600" : "text-[#A1A1AA]"}
                   >

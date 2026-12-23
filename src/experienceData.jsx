@@ -1,17 +1,37 @@
 export const experienceData = [
   {
-    period: "2026 to Present",
-    role: "MERN Stack Developer",
-    company: "Independent Software Projects",
-    location: "Remote / Pakistan",
-    type: "Engineering",
-    highlights: [
-      "Built and deployed full-stack web applications using React, Node.js, Express, and MongoDB",
-      "Designed RESTful API endpoints with JWT authentication, RBAC authorization, and input validation schemas",
-      "Integrated OpenAI APIs for streaming assistants and interactive search features",
-      "Engineered responsive, accessible frontends using Tailwind CSS with a strong focus on Core Web Vitals",
-    ],
-  },
+  type: "Internship & Professional Training",
+  role: "MERN Stack Developer Intern",
+  company: "PNY Software House",
+  location: "Rawalpindi, Pakistan · On-site",
+  period: "2026 – Present · 4 Months (Ongoing)",
+
+  highlights: [
+    "Started with frontend development fundamentals, working with HTML, CSS, JavaScript and React.js.",
+    "Transitioned into PHP development and gained practical experience with backend fundamentals.",
+    "Specialized in MERN Stack development using MongoDB, Express.js, React.js and Node.js.",
+    "Developed practical projects including a Point of Sale (POS) system and a Learning Management System (LMS).",
+    "Worked with REST APIs using Axios and Fetch API, implementing GET, POST, PUT and DELETE operations.",
+    "Handled frontend and backend integration, API requests, CRUD operations and MongoDB database interactions.",
+    "Built and delivered project features, reviewed project requirements and incorporated feedback.",
+    "Uploaded project code to GitHub and deployed frontend applications using Vercel."
+  ],
+
+  milestones: [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React.js",
+    "PHP",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "REST APIs",
+    "Axios",
+    "GitHub",
+    "Vercel"
+  ]
+},
   {
     period: "2026 – Present",
     role: "Full-Stack Developer (Learning Management System)",
